@@ -1,1 +1,1 @@
-Welcome to the php-custom-mvc-framework wiki!
+PHP Custom MVC Framework
