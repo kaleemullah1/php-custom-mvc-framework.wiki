@@ -45,6 +45,7 @@ This folder contains the routing for the application
 This folder contains all the views of the application
 
 **index.php**
+
 This file is called first of all when a request enters the application
 
 # Routing
@@ -86,5 +87,28 @@ Same like that middleware can be assigned to routes
 Now Request will be passed to Middleware before being passed to the controller for all the routes that will be in the group.
 
 
+# Request
+
+With the help of the Request class all post and get parameters can be accessed easily
+
+Use anywhere `use App\Classes\Request;` And Request will be accessible as below
+
+`$post = Request::$post` // It will return an array of post request parameters
+
+`$post = Request::$get` // It will return an array of the get request parameters
+
+If not sure of the request type simply call `$request = Request::$request`
+
+Also request params could be accessed with get() method
+
+`$name = Request::get('name');`
+
+$_SERVER array properties can be accessed like
+
+`Request::getServerProp('DOCUMENT_ROOT');
+
+Headers can be accessed like
+
+`Request::getHeader('Authentication');`
 
  
