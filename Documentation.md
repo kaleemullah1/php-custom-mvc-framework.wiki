@@ -86,6 +86,24 @@ Same like that middleware can be assigned to routes
 
 Now Request will be passed to Middleware before being passed to the controller for all the routes that will be in the group.
 
+# Controllers
+Controllers could be defined in the Controllers directory
+
+Namespaces are important for the controllers and the routes. Routes will try to find Controller class in App\Controllers Namespace, Don't forget to use the correct namespaces
+
+A controller can be created like `class DashboardController extends Controller`
+
+By extending Controller class $this->session and other default properties could be inherited easily. And more custom attributes and properties can be defined as well
+
+#Views
+
+A view is a simple PHP file in the Views directory and could be returned from the controller as follow
+
+`return Response::view('home');`
+
+If a view is created in another directory in the View directory it can simply returned as follow
+
+`return Response::view('admin/dashboard');`
 
 # Request
 
@@ -99,7 +117,7 @@ Include Request class `use App\Classes\Request;` And Request will be accessible 
 
 If not sure of the request type simply call `$request = Request::$request`
 
-Also, request params could be accessed with get() method
+Also, request params could be accessed with the get() method
 
 `$name = Request::get('name');`
 
@@ -117,12 +135,16 @@ With the help of the Response class, it is easy to return responses in different
 
 Include Response class `use App\Classes\Response;`
 
-View file can be returned with help of the Response class as follow
+View file can be returned with the help of the Response class as follow
 
 `return Response::view('home');`
 
-If any data needs to pass to the view pass array of data as second parameter to view() method
+If any data needs to pass to the view pass array of data as the second parameter to the view() method
 
 `return Response::view('home',array('key' => 'value'));`
 
-And you can access $key in view file
+And $key can be accessed in the view file
+
+JSON response can also be returned with the response
+
+`return Response::json($data);`
