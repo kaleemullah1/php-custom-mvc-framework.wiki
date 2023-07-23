@@ -83,7 +83,7 @@ Same like that middleware can be assigned to routes
 
 `Route::middleware(['web'])->prefix('admin')->group(function ($route){}`
 
-Now Request will be passed to Middleware before being passed to the controller.
+Now Request will be passed to Middleware before being passed to the controller for all the routes that will be in the group.
 
 
 
